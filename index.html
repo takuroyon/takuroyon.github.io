@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willumin — 意思を感じる光</title>
+<meta name="description" content="Willumin（ウィルミン）は、意思を感じる光。天井から吊られた筒型の照明が、昇降し、回転し、傾き、群れとして動きます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Willumin — Kinetic Tube Lighting">
+<meta property="og:description" content="意思を感じる光。 / Light that seems to have a will.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230b5a86%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%2335b9ee%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c4f3ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%2307080b%27/%3E%3Crect%20x%3D%272.5%27%20y%3D%2712.4%27%20width%3D%2727%27%20height%3D%277.2%27%20rx%3D%273.6%27%20fill%3D%27url%28%23g%29%27%20transform%3D%27rotate%28-32%2016%2016%29%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@200;300&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b; --bg2:#10131a; --fg:#ecebe6; --mute:#9a9ca6; --line:#22262f;
+  --accent:#7fdcff;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Inter","Noto Sans JP",system-ui,sans-serif;font-weight:300;line-height:1.85;-webkit-font-smoothing:antialiased}
+html[lang=en] body{line-height:1.7}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.en{font-family:"Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--mute)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s}
+header.scrolled{background:rgba(7,8,11,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.42em;margin-right:-.42em;text-decoration:none;font-size:16px}
+nav{display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;font-size:13px;letter-spacing:.12em;color:var(--mute);transition:color .2s}
+nav a:hover{color:var(--fg)}
+@media (max-width:760px){nav a.nl{display:none}}
+nav a.cta{color:var(--bg);background:var(--accent);padding:8px 16px;border-radius:999px;font-weight:600;white-space:nowrap}
+@media (max-width:420px){nav{gap:12px}nav a.cta{padding:7px 12px;font-size:12px;letter-spacing:.04em}.logo{font-size:12px;letter-spacing:.3em;margin-right:-.3em}}
+
+/* recognition */
+.rec{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.rec h3{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;font-family:Inter,sans-serif}
+.rec ul{list-style:none}
+.rec li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rec li .y{color:var(--mute);font-family:Inter,sans-serif;font-size:13px;padding-top:2px}
+.rec li a{text-decoration:underline;text-decoration-color:#4a4f5c;text-decoration-thickness:1px;text-underline-offset:5px;min-width:0}
+.rec li a:hover,.rec li a:focus-visible{text-decoration-color:currentColor}
+.rec li small{display:inline-block;width:100%;text-decoration:none;margin-top:6px;color:var(--mute);font-size:12px}
+.lang{display:flex;border:1px solid #3a3e49;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 11px Inter,sans-serif;letter-spacing:.1em;padding:6px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#2a2f3a;color:var(--fg)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;background:#000}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,transparent 50%,var(--bg) 100%)}
+.hero-text{width:100%;position:relative;z-index:2;padding-bottom:12vh}
+.hero h1{font-family:Outfit,sans-serif;font-size:clamp(26px,8vw,88px);font-weight:200;letter-spacing:.42em;margin-right:-.42em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.hero .arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:72px;background:none;border:0;color:#fff;opacity:.6;font:300 28px/1 "Noto Sans JP",sans-serif;cursor:pointer}
+.hero .arrow:hover,.hero .arrow:focus-visible{opacity:1}
+.hero .prev{left:4px}.hero .next{right:4px}
+.hero .count{position:absolute;z-index:3;left:24px;bottom:30px;color:#ccc;font:11px Inter,sans-serif;letter-spacing:.15em}
+.hero p.tag b{font-weight:400;font-size:1.35em}
+.hero p.tag{margin-top:24px;font-weight:400;line-height:1.7;font-size:clamp(18px,2.4vw,28px);color:#e2e1dc;max-width:640px}
+.hero .ctrl{position:absolute;z-index:3;right:24px;bottom:24px;background:rgba(0,0,0,.4);border:1px solid #444;color:#ccc;border-radius:999px;font:11px Inter,sans-serif;letter-spacing:.12em;padding:6px 12px;cursor:pointer}
+
+/* dot -> vector */
+#vector{padding:0 0 120px;border-top:0}
+#vecCv{display:block;width:100%;height:min(80svh,860px);touch-action:pan-y}
+.vec-ctl{display:flex;align-items:center;justify-content:center;gap:20px;padding:0 24px;font-size:14px}
+.vec-ctl input{appearance:none;-webkit-appearance:none;width:min(420px,50vw);height:32px;background:linear-gradient(var(--fg),var(--fg)) center/100% 1px no-repeat;cursor:ew-resize}
+.vec-ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:calc(8px + 22px*var(--t,0));height:8px;background:var(--fg);border-radius:4px}
+.vec-ctl input::-moz-range-thumb{width:calc(8px + 22px*var(--t,0));height:8px;border:0;background:var(--fg);border-radius:4px}
+.vec-text{margin-top:88px}
+#vector h2{font-size:clamp(23px,5.4vw,62px);word-break:keep-all;letter-spacing:.02em;font-weight:300;line-height:1.35;margin:0}
+html[lang=en] #vector h2{font-size:clamp(19px,5vw,56px);letter-spacing:0}
+.vec-text p{font-size:17px}
+.vec-text > div{max-width:34em;margin:0 auto;font-size:17px}
+.vec-text p + p{margin-top:1.1em}
+@media (max-width:760px){.vec-text{gap:28px;margin-top:56px}#vecCv{height:64svh}}
+
+/* 2本吊りと1本吊りの比較 */
+#single{padding:0 0 120px;border-top:0}
+#single{scroll-margin-top:80px}
+#single h2{text-align:center;margin:0 0 32px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.duo figure{min-width:0}
+.duo canvas{display:block;width:100%;aspect-ratio:1/1}
+.duo figcaption{text-align:center;margin-top:8px}
+.duo b{display:block;font-weight:400;font-size:20px}
+.duo span{display:block;font-size:15px;color:var(--mute);max-width:24em;margin:4px auto 0}
+#duoT,#duoP,#duoZ{--t:1}
+.duo-ctl label{width:5.5em;text-align:right}.duo-ctl output{width:3.8em;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.duo-ctl{gap:12px;padding:0}}
+#single .note{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+@media (max-width:760px){.duo{gap:12px}.duo canvas{aspect-ratio:2/3}.duo b{font-size:14px}.duo span{font-size:13px;line-height:1.7}}
+
+/* sections */
+section{padding:120px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.4vw,36px);font-weight:400;letter-spacing:.04em;margin:8px 0 40px;line-height:1.5}
+.lead{font-size:clamp(16px,1.9vw,19px);max-width:760px;color:#d8d6cf}
+.lead + .lead{margin-top:1.2em}
+.split{display:grid;gap:48px;grid-template-columns:1fr 1fr;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.split img{border-radius:12px}
+
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card .body{padding:24px}
+.card .num{font-family:Inter;color:var(--accent);font-size:13px;letter-spacing:.2em}
+.card h3{font-size:18px;font-weight:600;margin:6px 0 8px}
+.card p{font-size:14px;color:var(--mute)}
+
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(6,1fr)}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.gallery .a{grid-column:span 4;grid-row:span 2}
+.gallery .b{grid-column:span 2}
+@media (max-width:720px){.gallery{grid-template-columns:1fr 1fr}.gallery .a{grid-column:span 2;grid-row:auto}.gallery .b{grid-column:span 1}}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:16px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:32%;font-weight:400;color:var(--mute)}
+.tbd{color:#e0a060;font-size:12px;border:1px solid #6b4a25;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+
+.film{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.film video{width:100%;aspect-ratio:16/9}
+.work-meta{margin-top:24px;display:grid;gap:8px 32px;grid-template-columns:1fr 1fr}
+@media (max-width:720px){.work-meta{grid-template-columns:1fr}}
+.work-meta h3{font-size:22px;font-weight:400}
+.work-meta .meta{font-size:13px;color:var(--mute)}
+.work-meta p{font-size:15px;color:#cfcdc6}
+
+.contact{text-align:center}
+.contact .lead{margin:0 auto 24px}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:var(--bg);font-weight:600;padding:16px 40px;border-radius:999px;letter-spacing:.08em;box-shadow:0 0 40px rgba(127,220,255,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:12px;color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.team img{display:block;width:100%;max-width:240px;height:auto;aspect-ratio:1}
+.team h3{font-size:20px;font-weight:400;margin:20px 0 0}
+.team p{font-size:15px;margin:0}.team .aff{color:var(--mute);margin-bottom:12px}.team .lk{margin-top:12px}
+@media (max-width:760px){.team{grid-template-columns:1fr;gap:48px}.team article{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start}.team h3{margin:0}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap">
+    <a href="#top" class="logo">WILLUMIN</a>
+    <nav>
+      <a class="nl" href="#concept">Concept</a>
+      <a class="nl" href="#vector">Vector</a>
+      <a class="nl" href="#works">Works</a>
+      <a class="nl" href="#recognition">Awards</a>
+      <a class="nl" href="#specs">Specs</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ja" aria-pressed="true">JA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#contact" class="cta" data-i18n="nav.contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img class="poster" id="heroPoster" src="media/scene-1.jpg" alt="">
+    <video id="heroVid" muted loop playsinline preload="metadata"></video>
+    <button class="arrow prev" type="button" aria-label="前のシーン / Previous scene">＜</button>
+    <button class="arrow next" type="button" aria-label="次のシーン / Next scene">＞</button>
+    <span class="count" id="heroCount" aria-live="polite">1 / 7</span>
+    <div class="wrap hero-text">
+      <p class="en">Kinetic Tube Lighting System</p>
+      <h1>Willumin</h1>
+      <p class="tag" data-i18n="hero.tag">光に、自在の向きを<br>照明はドットからベクトルへ</p>
+    </div>
+    <button class="ctrl" id="heroCtrl" type="button" data-i18n="hero.pause">一時停止</button>
+  </div>
+
+  <section id="concept">
+    <div class="wrap split reveal">
+      <div>
+        <p class="en">Concept</p>
+        <h2 data-i18n="concept.h">意思を感じる光</h2>
+        <p class="lead" data-i18n="concept.p1">Willumin は、昇降し、自在に向きを変えることのできる照明ユニットです。その運動性能は、光に意思があるかのような、生命性を感じさせる振る舞いを実現します。</p>
+        <p class="lead" data-i18n="concept.p2">動かないとき、Willumin は空間に溶け込む静かな灯りです。ひとたび向きを変えれば、視線を集め、進む方向を指し示します。さらに動きが連なれば、一本一本が役者となり、空間は舞台になります。</p>
+      </div>
+      <img src="media/still-74.jpg" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section id="vector">
+    <canvas id="vecCv" role="img" aria-label="Tubes drawn as points, then as vectors"></canvas>
+    <div class="vec-ctl">
+      <label for="vecT" data-i18n="v.dot">ドット</label>
+      <input id="vecT" type="range" min="0" max="1" step="0.01" value="0" aria-label="Dot to vector">
+      <label for="vecT" data-i18n="v.vec">ベクトル</label>
+    </div>
+    <div class="wrap vec-text">
+      <div>
+        <p data-i18n="v.p1">スポットライトの向きは、照らされた先に現れます。光っているもの自体は、点のままです。</p>
+        <p data-i18n="v.p2">Willumin は、光るもの自体が向きを持ちます。水平に360°回り、上下に60°ずつ傾く。だから、光どうしが向かい合い、人のほうを向くことができます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="single">
+    <div class="wrap">
+      <h2 data-i18n="o.h">なぜ、1本で吊るのか</h2>
+      <div class="duo">
+        <figure><canvas data-n="2" role="img" aria-label="Tube on two wires"></canvas>
+          <figcaption><b data-i18n="o.two">2本（操り人形の方式）</b><span data-i18n="o.two.p">昇降も、回転も、傾きも、<br>天井から操作する。</span></figcaption></figure>
+        <figure><canvas data-n="1" role="img" aria-label="Tube on a single cable"></canvas>
+          <figcaption><b data-i18n="o.one">1本（Willumin）</b><span data-i18n="o.one.p">天井が担うのは昇降だけ。<br>回転と傾きは、筒が行う。</span></figcaption></figure>
+      </div>
+      <div class="vec-ctl duo-ctl"><label for="duoZ" data-i18n="o.lift">昇降</label><input id="duoZ" type="range" min="-20" max="20" step="0.1" value="0"><output id="duoZo" for="duoZ">0 cm</output></div>
+      <div class="vec-ctl duo-ctl"><label for="duoT" data-i18n="o.yaw">回転</label><input id="duoT" type="range" min="0" max="360" step="1" value="0"><output id="duoTo" for="duoT">0°</output></div>
+      <div class="vec-ctl duo-ctl"><label for="duoP" data-i18n="o.pitch">上下の角度</label><input id="duoP" type="range" min="-60" max="60" step="1" value="0"><output id="duoPo" for="duoP">0°</output></div>
+      <p class="note" data-i18n="o.note">○ は筒が向く目標。青い部分は、天井側の仕組み。線の上の点は、巻き上げで動く。</p>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap reveal">
+      <p class="en">Works</p>
+      <h2 data-i18n="works.h">展示事例</h2>
+      <div class="film">
+        <video controls preload="none" playsinline poster="media/scene-3.jpg">
+          <source src="media/film-1080.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="work-meta">
+        <div>
+          <h3>Fragmentations of Unity</h3>
+          <div class="meta" data-i18n="w1.meta">Common Nexus（ComoNe）／ 東海国立大学機構 ／ 2025–</div>
+          <div class="meta" style="margin-top:8px"><a href="https://vimeo.com/1195245008" target="_blank" rel="noopener">Vimeo ↗</a>　<a href="https://www.kanno.so/project/fragmentations-of-unity" target="_blank" rel="noopener">kanno.so ↗</a></div>
+        </div>
+        <p data-i18n="w1.p">「社会的であるとは何か」「個であるとは何か」を問う、群として振る舞うロボティック・ライトインスタレーション。回転機構・RGB LED・サーマルセンサーを内蔵した29本の筒が、鑑賞者や互いと向き合いながら、個と群の関係性を描き出します。</p>
+      </div>
+      <div class="gallery" style="margin-top:48px">
+        <img class="a" src="media/still-131.jpg" alt="" loading="lazy">
+        <img class="b" src="media/still-100.jpg" alt="" loading="lazy">
+        <img class="b" src="media/still-182.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 年・正式名称は TODO。決まったら li を足す/直すだけ。英語は data-i18n の辞書側も直す -->
+  <section id="recognition">
+    <div class="wrap reveal">
+      <p class="en">Recognition</p>
+      <h2 data-i18n="rec.h">受賞・展示・支援</h2>
+      <div class="rec">
+        <div>
+          <h3>Awards</h3>
+          <ul>
+            <li><span class="y">2026</span><a href="https://newmediaweek.com/" target="_blank" rel="noopener"><span data-i18n="rec.nmw">KGHM New Media Week 2026 オーディエンスアワード<small>カトヴィツェ（ポーランド）</small></span></a></li>
+            <li><span class="y">2026</span><a href="https://lumenprize.org/2026-experiential-innovation/so-kanno-takuro-yonezawa-yutaro-kyono" target="_blank" rel="noopener"><span data-i18n="rec.lumen">The Lumen Prize 2026 ファイナリスト<small>Experiential Innovation Award 部門</small></span></a></li>
+            <li><span class="y">2026</span><a href="https://soatassoc.org/hagura" target="_blank" rel="noopener"><span data-i18n="rec.hagura">第10回 羽倉賞 受賞<small>主催: 一般財団法人 最先端表現技術利用推進協会（推薦: CG-ARTS協会）</small></span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Exhibitions</h3>
+          <ul>
+            <li><span class="y">2027</span><a href="https://digshibuya.com/" target="_blank" rel="noopener"><span>DIG SHIBUYA 2027<small>SLOTH, Shibuya, Tokyo</small></span></a></li>
+            <li><span class="y">2026</span><a href="https://www.iamas.ac.jp/news/omoigakezu-omoiegaku/" target="_blank" rel="noopener"><span data-i18n="rec.iamas">おもいがけず、おもいえがく展<small>スイトピア×イアマス連携事業 ／ 大垣市スイトピアセンター アートギャラリー（岐阜県大垣市）</small></span></a></li>
+            <li><span class="y">2026</span><a href="https://newmediaweek.com/work/fragmentations-of-unity/" target="_blank" rel="noopener"><span data-i18n="rec.nmwx">KGHM New Media Week 2026「Adaptive Breathing」<small>シレジア博物館（ポーランド・カトヴィツェ）</small></span></a></li>
+            <li><span class="y">2025–</span><a href="https://comone.thers.ac.jp/" target="_blank" rel="noopener"><span>Common Nexus (ComoNe)<small data-i18n="rec.thers">東海国立大学機構</small></span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support &amp; Commission</h3>
+          <ul>
+            <li><span class="y" data-i18n="rec.comm">委嘱</span><a href="https://comone.thers.ac.jp/" target="_blank" rel="noopener"><span>Common Nexus (ComoNe)<small data-i18n="rec.thers">東海国立大学機構</small></span></a></li>
+            <li><span class="y" data-i18n="rec.sup">支援</span><a href="https://internet-of-realities.org/" target="_blank" rel="noopener"><span>JST CREST<small>IoR: Internet of Realities</small></span></a></li>
+            <li><span class="y" data-i18n="rec.sup">支援</span><a href="https://tongali.net/" target="_blank" rel="noopener"><span data-i18n="rec.tongali">Tongali プロジェクト</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap reveal">
+      <p class="en">Specifications</p>
+      <h2 data-i18n="spec.h">仕様</h2>
+      <table>
+        <tr><th data-i18n="s.move">動き</th><td data-i18n="s.move.v">昇降（最大 200 mm/s）、水平回転 360°、傾き ±60°</td></tr>
+        <tr><th data-i18n="s.size">筒</th><td data-i18n="s.size.v">φ80 × 300 mm</td></tr>
+        <tr><th data-i18n="s.light">光源</th><td data-i18n="s.light.v">RGB LED</td></tr>
+        <tr><th data-i18n="s.sens">センサー</th><td data-i18n="s.sens.v">サーマルセンサー</td></tr>
+        <tr><th data-i18n="s.ctrl">制御</th><td data-i18n="s.ctrl.v">Wi-Fi / MQTT、OSC 連携</td></tr>
+        <tr><th data-i18n="s.install">設置</th><td data-i18n="s.install.v">ダクトレール・天井下地への吊り込み</td></tr>
+        <tr><th data-i18n="s.patent">特許</th><td data-i18n="s.patent.v">出願中</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap reveal">
+      <p class="en">Team</p>
+      <h2 data-i18n="team.h">チーム</h2>
+      <div class="team">
+        <article><img src="media/team-kanno.jpg" width="480" height="480" loading="lazy" alt=""><div>
+          <h3 data-i18n="t.kanno">菅野創</h3><p class="aff" data-i18n="t.kanno.a">愛知県立芸術大学</p>
+          <p data-i18n="t.kanno.p">メディアアーティスト。武蔵野美術大学、IAMAS 卒業。ロボティクスを軸に「Lasermice」「Kazokutchi」などを制作。作品「Fragmentations of Unity」ではロボットの振付と音を手がける。</p>
+          <p class="lk"><a href="https://www.kanno.so/about" target="_blank" rel="noopener">kanno.so ↗</a></p></div></article>
+        <article><img src="media/team-yonezawa.jpg" width="480" height="480" loading="lazy" alt=""><div>
+          <h3 data-i18n="t.yonezawa">米澤拓郎</h3><p class="aff" data-i18n="t.yonezawa.a">名古屋大学</p>
+          <p data-i18n="t.yonezawa.p">名古屋大学大学院工学研究科 准教授。博士（政策・メディア）。システム、ネットワーク、ヒューマンコンピュータインタラクションを横断する研究に取り組み、Internet of Realities の研究代表者を務める。</p>
+          <p class="lk"><a href="http://www.takuroyonezawa.info/" target="_blank" rel="noopener">takuroyonezawa.info ↗</a></p></div></article>
+        <article><img src="media/team-kyono.jpg" width="480" height="480" loading="lazy" alt=""><div>
+          <h3 data-i18n="t.kyono">興野悠太郎</h3><p class="aff" data-i18n="t.kyono.a">kyopalab合同会社</p>
+          <p data-i18n="t.kyono.p">kyopalab合同会社 代表。メカトロニクス、電子回路、ファームウェア、ソフトウェアまでを開発する。「Fragmentations of Unity」のハードウェアとソフトウェアを担当。</p>
+          <p class="lk"><a href="https://www.linkedin.com/in/kyopan/" target="_blank" rel="noopener">LinkedIn ↗</a></p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <p class="en">Contact</p>
+      <h2 data-i18n="contact.h">お問い合わせ</h2>
+      <p class="lead" data-i18n="contact.p">展示・常設導入・レンタル・コラボレーションのご相談を承ります。</p>
+      <!-- TODO: 公開用の問い合わせアドレス or フォームURLに差し替え -->
+      <p data-i18n="contact.soon">お問い合わせ窓口は準備中です。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Willumin</span>
+  </div>
+</footer>
+
+<script>
+/* ===== 翻訳辞書 =====
+   日本語は HTML 本文がそのまま原文。ここには英語（と、HTML の日本語を復元するための ja）を置く。
+   言語を足すときは I18N に "fr": {...} のように追加し、ヘッダーにボタンを1つ足すだけ。 */
+const I18N = {
+  en: {
+    "nav.contact": "Contact",
+    "hero.tag": "Light, free to face anywhere<br>Lighting moves from dots to vectors",
+    "hero.pause": "PAUSE", "hero.play": "PLAY",
+    "concept.h": "Light that seems to have a will",
+    "concept.p1": "Willumin is a lighting unit that rises, falls and turns freely to face any direction. Its range of motion gives light a lifelike behavior, as if it had a will of its own.",
+    "concept.p2": "At rest, Willumin is a quiet light that blends into the space. When it turns, it draws the eye and points the way. And when those movements connect, each tube becomes an actor and the space becomes a stage.",
+    "v.dot": "Dot", "v.vec": "Vector",
+    "v.p1": "A spotlight shows its direction only where the beam lands. The source itself remains a point.",
+    "v.p2": "With Willumin, the glowing object itself has a direction. It rotates through a full 360° and tilts 60° up or down, so lights can face each other and turn toward a person.",
+    "works.h": "Works",
+    "w1.meta": "Common Nexus (ComoNe), Tokai National Higher Education and Research System / 2025–",
+    "w1.p": "A robotic light installation that behaves as a swarm, asking what it means to be social and what it means to be an individual. Twenty-nine tubes with built-in rotation mechanisms, RGB LEDs and thermal sensors face visitors and one another, tracing the relationship between the individual and the group.",
+    "rec.h": "Awards, Exhibitions &amp; Support",
+    "rec.nmw": "Audience Award, KGHM New Media Week 2026<small>Katowice, Poland</small>",
+    "rec.lumen": "Finalist, The Lumen Prize 2026<small>Experiential Innovation Award</small>",
+    "rec.hagura": "10th Hagura Award<small>Organized by the State of the Art Technologies in Expression Association, Japan (recommended by CG-ARTS)</small>",
+    "rec.iamas": "Imagine the Unexpected<small>Suitopia × IAMAS collaboration / Art Gallery, Ogaki City Suitopia Center, Gifu, Japan</small>",
+    "rec.nmwx": "KGHM New Media Week 2026 — “Adaptive Breathing”<small>Silesian Museum, Katowice, Poland</small>",
+    "rec.comm": "Comm.", "rec.sup": "Support",
+    "rec.thers": "Tokai National Higher Education and Research System",
+    "rec.tongali": "Tongali Project",
+    "spec.h": "Specifications",
+    "s.move": "Movement", "s.move.v": "Lift (up to 200 mm/s), 360° rotation, ±60° tilt",
+    "s.size": "Tube", "s.size.v": "φ80 × 300 mm",
+    "s.light": "Light source", "s.light.v": "RGB LED",
+    "s.sens": "Sensor", "s.sens.v": "Thermal sensor",
+    "s.ctrl": "Control", "s.ctrl.v": "Wi-Fi / MQTT, OSC integration",
+    "s.install": "Installation", "s.install.v": "Suspended from lighting track or ceiling structure",
+    "s.patent": "Patent", "s.patent.v": "Pending",
+    "o.h": "Why a single cable",
+    "o.two": "Two wires (marionette)", "o.two.p": "Lifted, turned and tilted<br>from the ceiling.",
+    "o.one": "One cable (Willumin)", "o.one.p": "The ceiling only lifts.<br>The tube turns and tilts.",
+    "o.lift": "Lift", "o.yaw": "Turn", "o.pitch": "Tilt",
+    "o.note": "Circle: the target. Blue parts: the ceiling mechanism. Dots move as the line is wound.",
+    "team.h": "Team", 
+    "t.kanno": "So Kanno", "t.kanno.a": "Aichi University of the Arts", "t.kanno.p": "Media artist. Graduated from Musashino Art University and IAMAS. Works with robotics; projects include Lasermice and Kazokutchi. Choreographed the robots and co-designed the sound of Fragmentations of Unity.",
+    "t.yonezawa": "Takuro Yonezawa", "t.yonezawa.a": "Nagoya University", "t.yonezawa.p": "Associate Professor, Graduate School of Engineering, Nagoya University. Ph.D. in Media and Governance. Research spans systems, networks and human-computer interaction. Principal investigator of research on the Internet of Realities.",
+    "t.kyono": "Yutaro Kyono", "t.kyono.a": "kyopalab LLC", "t.kyono.p": "CEO of kyopalab LLC. Develops mechatronics, electronics, firmware and software. Worked on the hardware and software of Fragmentations of Unity.",
+    "contact.h": "Contact", "contact.p": "We welcome inquiries about exhibitions, permanent installations, rentals and collaborations.", "contact.soon": "Contact details coming soon."
+  },
+  ja: { "hero.pause": "一時停止", "hero.play": "再生" }
+};
+const META = {
+  ja: { title: "Willumin — 意思を感じる光", desc: "Willumin（ウィルミン）は、意思を感じる光。天井から吊られた筒型の照明が、昇降し、回転し、傾き、群れとして動きます。" },
+  en: { title: "Willumin — Kinetic Tube Lighting", desc: "Willumin: light that seems to have a will. Suspended tube lights rise, fall, turn, tilt and move as a swarm." }
+};
+const nodes = [...document.querySelectorAll('[data-i18n]')];
+nodes.forEach(n => { const k = n.dataset.i18n; I18N.ja[k] ??= n.innerHTML; });
+let lang = 'ja';
+function setLang(l){
+  lang = I18N[l] ? l : 'ja';
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { const v = I18N[lang][n.dataset.i18n] ?? I18N.ja[n.dataset.i18n]; if (v != null) n.innerHTML = v; });
+  document.title = META[lang].title;
+  document.querySelector('meta[name=description]').content = META[lang].desc;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  syncCtrl();
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  const u = new URL(location); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+}));
+
+/* hero video pause/play */
+const vid = document.getElementById('heroVid'), ctrl = document.getElementById('heroCtrl');
+function syncCtrl(){ ctrl.innerHTML = I18N[lang][vid.paused ? 'hero.play' : 'hero.pause'] || I18N.ja[vid.paused ? 'hero.play' : 'hero.pause']; }
+ctrl.addEventListener('click', () => { wantPlay = vid.paused; wantPlay ? vid.play() : vid.pause(); });
+vid.addEventListener('play', syncCtrl); vid.addEventListener('pause', syncCtrl);
+
+/* シーン切り替え。順番・枚数はこの配列だけ直す（media/scene-N.*） */
+const SCENES = [1,2,3,4,5,6,7];
+const small = matchMedia('(max-width: 900px)').matches;
+let cur = 0, wantPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showScene(i){
+  cur = (i + SCENES.length) % SCENES.length;
+  const n = SCENES[cur];
+  document.getElementById('heroPoster').src = vid.poster = `media/scene-${n}.jpg`;
+  vid.src = `media/scene-${n}-${small ? 720 : 1080}.mp4`;
+  document.getElementById('heroCount').textContent = `${cur + 1} / ${SCENES.length}`;
+  if (wantPlay) vid.play().catch(() => {});
+}
+document.querySelector('.hero .prev').addEventListener('click', () => showScene(cur - 1));
+document.querySelector('.hero .next').addEventListener('click', () => showScene(cur + 1));
+addEventListener('keydown', e => {
+  if (scrollY > innerHeight / 2 || e.altKey || e.metaKey || e.ctrlKey || e.target.closest?.('video')) return;
+  if (e.key === 'ArrowLeft') showScene(cur - 1);
+  if (e.key === 'ArrowRight') showScene(cur + 1);
+});
+let tx = null, ty = 0;
+const heroEl = document.querySelector('.hero');
+heroEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+heroEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showScene(cur + (dx < 0 ? 1 : -1));
+}, {passive:true});
+showScene(0);
+
+/* 初期言語: ?lang= > 保存値 > ブラウザ言語 */
+(function(){
+  let l = new URLSearchParams(location.search).get('lang');
+  if (!l) { try { l = localStorage.getItem('lang'); } catch(e) {} }
+  if (!l) l = (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  setLang(l);
+})();
+
+/* ドット→ベクトルの図。7本。実機の配置ではなく、見やすさで組んだ並び [x 左右, y 奥行き, z 高さ] m。横長と縦長で別 */
+(function(){
+  const LAND = [[-1.35,-.1,1.6],[-.92,.6,2],[-.44,-.3,1.5],[.02,.5,2.05],[.48,-.3,1.45],[.94,.5,1.95],[1.35,-.1,1.6]];
+  const PORT = [[-.46,.4,2.5],[.5,.1,2.3],[0,-.2,1.85],[-.76,.1,1.5],[.8,.3,1.4],[-.24,.2,1.0],[.26,-.2,.7]];
+  const cv = document.getElementById('vecCv'), c = cv.getContext('2d'), sl = document.getElementById('vecT');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AMP = .14, D = 7, T = [0, 0, 1.6], st = LAND.map(() => ({yaw: Math.random() * 6.28, pitch: 0}));
+  let N, ex, ey, zc, zh, W, H, F, m = 0, touched = false, seen = false, born = 0, raf = 0, last = 0;
+  function size(){
+    const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
+    cv.width = W * d; cv.height = H * d; c.setTransform(d,0,0,d,0,0);
+    N = W >= H ? LAND : PORT;
+    const zs = N.map(p => p[2]), hi = Math.max(...zs), lo = Math.min(...zs);
+    zc = (hi + lo) / 2; zh = hi - lo; ex = Math.max(...N.map(p => Math.abs(p[0]))); ey = Math.max(...N.map(p => Math.abs(p[1])));
+    /* 全部が枠に収まる最大の大きさ（手前の遠近ぶんを含む） */
+    F = Math.min(W * .46 * (D - ey) / (ex + .2), H * .38 * (D - ey) / (zh / 2 + AMP + .16));
+    draw(still ? 5 : 0);
+  }
+  function P(x, y, z){ const f = F / (D + y); return [W/2 + x * f, H * .53 - (z - zc) * f, f]; }
+  function setM(v){ m = v; sl.value = v; sl.style.setProperty('--t', v); }
+  function draw(dt){
+    if (!W) return;
+    c.clearRect(0,0,W,H);
+    const t = last / 1000, e = m * m * (3 - 2 * m);
+    /* 全筒が見る1点。部屋を動き回る */
+    const rx = Math.max(.7, ex * 1.15), ry = Math.max(.9, ey * 1.1), rz = .25 + zh * .45;
+    const goal = [rx * (.75 * Math.sin(t * .5) + .3 * Math.sin(t * 1.13)), ry * (.7 * Math.cos(t * .41) + .35 * Math.sin(t * .87)) - .3, zc - .1 + rz * Math.sin(t * .63)];
+    for (let j = 0; j < 3; j++) T[j] += (goal[j] - T[j]) * (1 - Math.exp(-dt * 2.5));
+    const A = N.map(([x,y,z], i) => [x, y, z + AMP * Math.sin(t * .45 + x * 1.3 + y * .7 + i * .4), i]).sort((a,b) => b[1] - a[1]);
+    for (const [x,y,z,i] of A) {
+      const s = st[i], dx = T[0] - x, dy = T[1] - y, dz = T[2] - z, k = 1 - Math.exp(-dt * 3.2);
+      const ty = Math.atan2(dy, dx), tp = Math.max(-1.047, Math.min(1.047, Math.atan2(dz, Math.hypot(dx, dy))));
+      s.yaw += Math.atan2(Math.sin(ty - s.yaw), Math.cos(ty - s.yaw)) * k; s.pitch += (tp - s.pitch) * k;
+      /* 実寸 φ80 × 300 mm。両端の丸み(半径40mm)を含めて全長300mm */
+      const L = .11 * e, cp = Math.cos(s.pitch), u = [Math.cos(s.yaw) * cp, Math.sin(s.yaw) * cp, Math.sin(s.pitch)];
+      const o = P(x,y,z), a = P(x - u[0]*L, y - u[1]*L, z - u[2]*L), b = P(x + u[0]*L, y + u[1]*L, z + u[2]*L);
+      c.strokeStyle = 'rgba(236,235,230,.16)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(o[0], 0); c.lineTo(o[0], o[1]); c.stroke();
+      const g = c.createLinearGradient(a[0], a[1], b[0] + .01, b[1] + .01), q = Math.round(236 - 170 * e);
+      g.addColorStop(0, `rgb(${q},${q},${q})`); g.addColorStop(1, 'rgb(236,235,230)');
+      c.strokeStyle = g; c.lineCap = 'round'; c.lineWidth = o[2] * .08;
+      c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0] + .01, b[1] + .01); c.stroke();
+    }
+  }
+  function tick(now){
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (seen && !touched) { born = born || now; const p = Math.min(1, Math.max(0, (now - born - 1800) / 2600)); setM(p); if (p === 1) touched = true; }
+    draw(dt); raf = requestAnimationFrame(tick);
+  }
+  sl.addEventListener('input', () => { touched = true; setM(+sl.value); if (still) draw(0); });
+  addEventListener('resize', size); size();
+  if (still) { setM(1); draw(5); return; }
+  new IntersectionObserver(es => { const on = es[0].isIntersecting; if (es[0].intersectionRatio > .45) seen = true;
+    if (on && !raf) raf = requestAnimationFrame(tick); if (!on) { cancelAnimationFrame(raf); raf = 0; } }, {threshold:[0,.5]}).observe(cv);
+})();
+
+/* 2本吊りと1本吊りの比較。同じ目標(○)を同時に追う。長さの単位は m、筒は φ80 × 300 */
+(function(){
+  const $ = id => document.getElementById(id), sl = $('duoT'), slP = $('duoP'), slZ = $('duoZ'), MAX = Math.PI / 3, L = .11, R = .04, BASE = -.35, EL = .34;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.max(-MAX, Math.min(MAX, v)), dir = (y, p) => [Math.cos(y) * Math.cos(p), Math.sin(y) * Math.cos(p), Math.sin(p)];
+  const TOP = .5;
+  const pan = [...document.querySelectorAll('#single canvas')].map(cv => ({cv, c: cv.getContext('2d'), two: cv.dataset.n === '2', yaw: BASE, pitch: 0, W: 0, H: 0}));
+  let th = still ? 1.9 : 0, ph = still ? .6 : 0, zt = 0, zn = 0, manual = false, t = 0, last = 0, raf = 0;
+  function size(){ const d = Math.min(2, devicePixelRatio || 1); for (const p of pan) { p.W = p.cv.clientWidth; p.H = p.cv.clientHeight; p.cv.width = p.W * d; p.cv.height = p.H * d; p.c.setTransform(d,0,0,d,0,0); } draw(still ? 9 : 0); }
+  function draw(dt){
+    /* 目標の方向：水平と上下をスライダーで決める */
+    const want = dir(th + BASE, ph), deg = v => Math.round(v * 180 / Math.PI);
+    $('duoTo').textContent = deg(th) % 360 + '°'; $('duoPo').textContent = (deg(ph) > 0 ? '+' : deg(ph) < 0 ? '−' : '') + Math.abs(deg(ph)) + '°';
+    $('duoZo').textContent = (zt > .0005 ? '+' : zt < -.0005 ? '−' : '') + Math.abs(zt * 100).toFixed(0) + ' cm';
+    zn += (zt - zn) * (1 - Math.exp(-dt * 5));
+    for (const p of pan) {
+      const {c, W, H} = p; if (!W) continue;
+      let ty, tp;
+      ty = th + BASE; tp = clamp(ph);
+      const k = 1 - Math.exp(-dt * 6);
+      p.yaw += Math.atan2(Math.sin(ty - p.yaw), Math.cos(ty - p.yaw)) * k; p.pitch += (tp - p.pitch) * k;
+      const lift = zn, S = Math.min(W / .7, H / 1.1), ce = Math.cos(EL), se = Math.sin(EL);
+      /* 斜め上から。手前ほど大きい */
+      const P = (x, y, z) => { const dep = y * ce - z * se, f = S * 2.4 / (2.4 + dep); return [W/2 + x * f, H * .56 - (z * ce + y * se) * f, f]; };
+      const O = [0, 0, lift], u = dir(p.yaw, p.pitch), at = q => [O[0] + u[0]*q, O[1] + u[1]*q, O[2] + u[2]*q];
+      c.clearRect(0, 0, W, H);
+      /* ワイヤー */
+      c.strokeStyle = 'rgba(236,235,230,.3)'; c.lineWidth = 1;
+      const cl = P(-.24 * Math.cos(BASE), -.24 * Math.sin(BASE), TOP), cr = P(.24 * Math.cos(BASE), .24 * Math.sin(BASE), TOP);
+      c.beginPath(); c.moveTo(cl[0], cl[1]); c.lineTo(cr[0], cr[1]); c.stroke();
+      c.strokeStyle = 'rgba(236,235,230,.75)'; c.lineWidth = 1.2;
+      const line = fn => { c.beginPath(); for (let i = 0; i <= 120; i++) { const q = P(...fn(i / 120)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); };
+      /* 糸と、糸に固定した点と、巻き取り。巻き上げると点も上がり、巻き取りに消える */
+      const wire = (A, B, ang, sg) => {
+        const R2 = .04, len = Math.hypot(...A.map((v, j) => v - B[j])), w = sg * len / R2, ux = Math.cos(ang), uy = Math.sin(ang), rim = (h, k) => [A[0] + ux*R2*k*Math.cos(h), A[1] + uy*R2*k*Math.cos(h), TOP + R2*k*Math.sin(h)];
+        c.strokeStyle = 'rgba(236,235,230,.75)'; c.lineWidth = 1.2; c.lineCap = 'butt'; line(q => A.map((v, j) => v + (B[j] - v) * q));
+        c.fillStyle = '#7fdcff';
+        for (let d = .04; d < len - .04; d += .06) { const q = P(...B.map((v, j) => v + (A[j] - v) * d / len)); c.beginPath(); c.arc(q[0], q[1], Math.max(1.8, q[2] * .006), 0, 6.2832); c.fill(); }
+        c.beginPath(); for (let i = 0; i < 40; i++) { const q = P(...rim(i * Math.PI / 20, 1)); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = '#07080b'; c.fill();
+        c.strokeStyle = '#7fdcff'; c.lineWidth = 1.6; c.stroke();
+        for (const h of [0, 1]) line(q => rim(w + h * Math.PI / 2, q*2 - 1));
+      };
+      if (p.two) {
+        /* 吊り元：天井の円盤が筒と一緒に回る */
+        const an = sg => [sg*L*Math.cos(p.yaw), sg*L*Math.sin(p.yaw), TOP];
+        line(q => [.16*Math.cos(q*6.2832), .16*Math.sin(q*6.2832), TOP]);
+        c.strokeStyle = '#7fdcff'; c.lineWidth = 3; c.lineCap = 'round'; line(q => an(q*2 - 1));
+        for (const sg of [-1, 1]) wire(an(sg), at(sg * L), p.yaw, sg);
+      }
+      else wire([0, 0, TOP], O, BASE, 1); /* 1本：巻き取りは昇降のときだけ回る */
+      /* 目標 */
+      const g = P(want[0]*.25, want[1]*.25, lift + want[2]*.25), o = P(...O);
+      c.setLineDash([2, 6]); c.strokeStyle = 'rgba(236,235,230,.4)'; c.beginPath(); c.moveTo(o[0], o[1]); c.lineTo(g[0], g[1]); c.stroke(); c.setLineDash([]);
+      const ring = () => { c.strokeStyle = '#7fdcff'; c.lineWidth = 1.5; c.beginPath(); c.arc(g[0], g[1], Math.max(3.5, g[2] * .014), 0, 6.2832); c.stroke(); };
+      /* 筒 */
+      const a = P(...at(-L)), b = P(...at(L)), ra = a[2]*R, rb = b[2]*R, lg = c.createLinearGradient(a[0], a[1], b[0] + .01, b[1] + .01);
+      lg.addColorStop(0, '#42434a'); lg.addColorStop(1, '#ecebe6'); 
+      const n = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2, nx = Math.cos(n), ny = Math.sin(n);
+      const tube = () => { c.fillStyle = lg;
+        const disc = (q, rr, col) => { c.fillStyle = col; c.beginPath(); c.arc(q[0], q[1], rr, 0, 6.2832); c.fill(); };
+        const hull = () => { c.fillStyle = lg; c.beginPath(); c.moveTo(a[0] + nx*ra, a[1] + ny*ra); c.lineTo(b[0] + nx*rb, b[1] + ny*rb); c.lineTo(b[0] - nx*rb, b[1] - ny*rb); c.lineTo(a[0] - nx*ra, a[1] - ny*ra); c.fill(); };
+        if (a[2] < b[2]) { disc(a, ra, lg); hull(); disc(b, rb, '#ecebe6'); } else { disc(b, rb, '#ecebe6'); hull(); disc(a, ra, '#42434a'); } };
+      if (g[2] < o[2]) { ring(); tube(); } else { tube(); ring(); }
+    }
+  }
+  function tick(now){
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
+    if (!manual) { th = t * .5; ph = MAX * Math.sin(t * .8); zt = .2 * Math.sin(t * .6); slZ.value = zt * 100; sl.value = (th * 180 / Math.PI) % 360; slP.value = ph * 180 / Math.PI; }
+    draw(dt); raf = requestAnimationFrame(tick);
+  }
+  for (const x of [sl, slP, slZ]) x.addEventListener('input', () => { manual = true; th = sl.value * Math.PI / 180; ph = slP.value * Math.PI / 180; zt = slZ.value / 100; if (still) draw(9); });
+  addEventListener('resize', size);
+  if (still) { sl.value = th * 180 / Math.PI; slP.value = ph * 180 / Math.PI; }
+  size();
+  if (still) return;
+  new IntersectionObserver(es => { const on = es.at(-1).isIntersecting; if (on && !raf) raf = requestAnimationFrame(tick); if (!on) { cancelAnimationFrame(raf); raf = 0; } }).observe(document.querySelector('#single .duo'));
+})();
+
+const hd = document.getElementById('hd');
+addEventListener('scroll', () => hd.classList.toggle('scrolled', scrollY > 40), {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
